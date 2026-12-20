@@ -10,6 +10,10 @@ function timelydiff(timestamp, length = null) {
     throw new Error("Invalid length parameter.");
   }
 
+  if (length !== null && length !== "short" && length !== "shorter") {
+    throw new Error("Invalid length parameter.");
+  }
+
   //Calculate the time difference between the current time and the timestamp, in seconds.
   let timeDifference = (Date.now() - timestamp) / 1000;
   let timeDirection = null;
